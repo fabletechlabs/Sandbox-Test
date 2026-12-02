@@ -15,6 +15,7 @@ services:
 
   api:
     build: ./api
+    image: cardboard-api
     restart: unless-stopped
     ports:
       - '4000:4000'
@@ -51,7 +52,7 @@ services:
   # Fires the inbound webhook on an interval so there's always a live flow to
   # watch and trace. Pause it any time with: docker compose stop simulator
   simulator:
-    build: ./api
+    image: cardboard-api
     restart: unless-stopped
     command: npm run simulate
     environment:
